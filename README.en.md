@@ -16,6 +16,8 @@ then grab and throw stars, drop heavy bodies, hurl clusters into collisions, and
 (hyperlapse) to watch the cosmos evolve. It's the "real computation" counterpart to
 CSS-animation studies. No backend, no network — plain ES modules.
 
+**Open**: https://torifo.github.io/starforge-webgpu/
+
 ## Screenshots
 
 ![Gallery (6 scenes)](docs/screenshots/gallery.jpg)
