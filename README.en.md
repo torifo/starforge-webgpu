@@ -81,3 +81,9 @@ node test/scenes.test.mjs                            # scene init conditions (78
 node test/bindings.test.mjs                          # binding contract (46)
 ```
 > The actual rendered visuals (orbits, bloom, trails) are confirmed visually in a WebGPU browser.
+
+## License
+
+© 2026 torifo. All rights reserved.
+
+No part of this project may be used, modified, or redistributed without permission.

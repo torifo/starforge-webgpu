@@ -79,3 +79,9 @@ node test/scenes.test.mjs                            # シーン初期条件（7
 node test/bindings.test.mjs                          # バインディング整合（46 件）
 ```
 > 実際の描画（軌道・bloom・トレイル）は WebGPU ブラウザでの目視確認が前提。
+
+## ライセンス
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
