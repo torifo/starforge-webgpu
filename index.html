@@ -96,11 +96,26 @@
       color: #ffffff; box-shadow: 0 0 0 1px rgba(180,220,255,0.4) inset;
     }
     #fallback {
-      position: fixed; inset: 0; z-index: 10; display: none;
-      flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
-      background: #05050a; color: #ff9d9d; font-size: 18px; line-height: 1.6;
+      display: none; position: fixed; inset: 0; z-index: 10; overflow: auto;
+      box-sizing: border-box; padding: 32px 20px; background: #05050a; color: #eef2ff;
+      font: 16px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+        "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
     }
+    .fb { margin: auto; width: 100%; max-width: 600px; }
+    .fb h1 { margin: 0; font-size: 32px; line-height: 1.2; }
+    .fb h2 { margin: 24px 0 0; font-size: 20px; line-height: 1.5; }
+    .fb p { margin: 8px 0 0; }
+    .fb p, .fb li { word-break: keep-all; overflow-wrap: anywhere; } /* 折り返しは文節の <wbr> で */
+    .fb img { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 8px; }
+    .fb ul { margin: 8px 0 0; padding-left: 1.3em; }
+    .fb a {
+      display: inline-flex; align-items: center; min-height: 46px; margin-top: 24px; padding: 0 16px;
+      box-sizing: border-box; border: 1px solid #8cc8ff; border-radius: 8px; color: #8cc8ff;
+      font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease;
+    }
+    .fb a:hover { background: #8cc8ff; color: #05080f; }
+    .fb a:focus-visible { outline: 2px solid #eef2ff; outline-offset: 3px; }
+    .fb .fb-small { font-size: 13px; line-height: 1.6; color: #a9b4d6; }
 
     /* HUD + hint are hidden while in the gallery, shown during immersion. */
     body.gallery-open #hud,
@@ -343,7 +358,22 @@
     </div>
   </div>
 
-  <div id="fallback">Loading…</div>
+  <main id="fallback">
+    <div class="fb">
+      <h1>starforge</h1>
+      <p>星を<wbr>つかんで<wbr>投げたり、<wbr>重い星を<wbr>置いたりして、<wbr>重力で<wbr>変わる<wbr>星の<wbr>動きを<wbr>試せる<wbr>作品です。</p>
+      <img src="./docs/screenshots/accretion-disk.jpg" width="1280" height="591" alt="重い星のまわりを、たくさんの星が回っている画面" loading="lazy" />
+      <h2 id="fallback-title">このブラウザでは動きません</h2>
+      <p id="fallback-next">次のブラウザで開くと見られます。</p>
+      <ul>
+        <li>パソコン：<wbr>新しい&nbsp;Chrome&nbsp;か&nbsp;Edge、<wbr>macOS&nbsp;26&nbsp;以降の&nbsp;Safari</li>
+        <li>スマホ：<wbr>Android&nbsp;12&nbsp;以降の&nbsp;Chrome、<wbr>iOS&nbsp;26&nbsp;以降の&nbsp;Safari</li>
+      </ul>
+      <p class="fb-small">機種によっては、<wbr>上の<wbr>ブラウザでも<wbr>動かないことが<wbr>あります。<wbr>操作は<wbr>パソコン向けです。</p>
+      <a href="https://torifo.github.io/">ほかの作品を見る</a>
+      <p class="fb-small" id="fallback-detail"></p>
+    </div>
+  </main>
 
   <script type="module" src="./src/main.js"></script>
 </body>

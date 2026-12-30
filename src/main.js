@@ -28,10 +28,16 @@ const btnGuideToggle = document.getElementById("guide-toggle");
 const elGuideName = document.getElementById("guide-tool-name");
 const elGuideDesc = document.getElementById("guide-tool-desc");
 
-function showFallback(message) {
+function showFallback(message, unsupported = false) {
   if (fallback) {
-    fallback.textContent = message;
     fallback.style.display = "flex";
+    for (const el of document.body.children) el.inert = el !== fallback;
+    if (!unsupported) {
+      document.getElementById("fallback-title").textContent = "うまく表示できませんでした";
+      document.getElementById("fallback-next").textContent =
+        "ページを読み込み直してください。それでも変わらないときは、次のブラウザで開いてください。";
+    }
+    document.getElementById("fallback-detail").textContent = "くわしい理由：" + message;
   }
   if (canvas) canvas.style.display = "none";
   if (overlay) overlay.style.display = "none";
@@ -54,8 +60,8 @@ function resizeCanvases(camera, renderer) {
 }
 
 async function main() {
-  if (!navigator.gpu) {
-    showFallback("WebGPU not supported in this browser.");
+  if (!(await navigator.gpu?.requestAdapter())) {
+    showFallback("WebGPU is not available in this browser.", true);
     return;
   }
 
